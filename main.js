@@ -1,12 +1,12 @@
-// Mode sombre par défaut, sauf si le visiteur a choisi le clair
+// Mode sombre : le choix enregistré d'abord, sinon le réglage de l'appareil
 const racine = document.documentElement;
 let choix = null;
 try {
   choix = localStorage.getItem("theme");
 } catch {
-  // Stockage bloqué : on reste en sombre
+  // Stockage bloqué : on suit l'appareil
 }
-const sombre = choix !== "clair";
+const sombre = choix ? choix === "sombre" : matchMedia("(prefers-color-scheme: dark)").matches;
 racine.classList.toggle("sombre", sombre);
 
 document.addEventListener("DOMContentLoaded", () => {

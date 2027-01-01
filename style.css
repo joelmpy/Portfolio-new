@@ -107,7 +107,7 @@ a {
 }
 
 .sombre .accueil {
-  background: #0d1013 url("assets/nuit.webp") center / cover;
+  background: linear-gradient(90deg, rgb(13 16 19 / 78%) 35%, rgb(13 16 19 / 20%) 75%), #0d1013 url("assets/nuit.webp") center / cover;
   color: #fff;
 }
 
@@ -303,6 +303,10 @@ h1 {
 }
 
 @media (max-width: 800px) {
+  .sombre .accueil {
+    background: linear-gradient(rgb(13 16 19 / 65%) 0 0), #0d1013 url("assets/nuit.webp") center / cover;
+  }
+
   h1 {
     font-size: 20vw;
   }

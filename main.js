@@ -1,31 +1,24 @@
-// Header toggle //
+// Mode sombre : le choix enregistré d'abord, sinon le réglage de l'appareil
+const racine = document.documentElement;
+let choix = null;
+try {
+  choix = localStorage.getItem("theme");
+} catch {
+  // Stockage bloqué : on suit l'appareil
+}
+const sombre = choix ? choix === "sombre" : matchMedia("(prefers-color-scheme: dark)").matches;
+racine.classList.toggle("sombre", sombre);
 
-let btn = document.getElementById("MenuBtn");
-
-btn.addEventListener("click", () => {
-  document.querySelector("body").classList.toggle("mobile-nav-active");
-  this.classList.toggle("fa-solid -xmark");
+document.addEventListener("DOMContentLoaded", () => {
+  const bouton = document.getElementById("theme");
+  bouton.setAttribute("aria-pressed", sombre);
+  bouton.addEventListener("click", () => {
+    const actif = racine.classList.toggle("sombre");
+    bouton.setAttribute("aria-pressed", actif);
+    try {
+      localStorage.setItem("theme", actif ? "sombre" : "clair");
+    } catch {
+      // Le choix vaut au moins pour cette visite
+    }
+  });
 });
-
-// Home text animation //
-
-let paragraph = document.querySelector('.paragraph')
-
-new Typewriter (paragraph, {
-  lopp : true,
-   deleteSpeed : 70,
-})
-.typeString("<span>Développeur web</span>")
-.pauseFor(280)
-.deleteChars(4)
-.typeString("<span> full-stack</span>")
-.pauseFor(300)
-.start()
-
-// Dark mode //
-
-let iconMode = document.getElementById("moon")
-console.log(iconMode);
-iconMode.addEventListener('click', function() {
-  document.querySelector("body").classList.toggle("dark-theme");
-})

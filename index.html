@@ -20,6 +20,7 @@
     <header class="accueil">
       <nav class="cadre" aria-label="Menu">
         <a href="#projets">Projets</a>
+        <a href="#technos">Technos</a>
         <a href="#parcours">Parcours</a>
         <a href="#contact">Contact</a>
         <button type="button" id="theme" aria-pressed="false" aria-label="Mode sombre">Sombre</button>
@@ -44,7 +45,7 @@
             </a>
             <h3>Le monde entier</h3>
             <p>Une carte du monde cliquable, une fiche pour 250 pays et territoires, et la réponse à « faut-il un visa ? » selon son passeport.</p>
-            <p class="techno">React</p>
+            <ul class="techno"><li><img src="logos/react.svg" alt="" width="24" height="24" loading="lazy">React</li></ul>
             <p class="liens">
               <a href="https://projet-country.vercel.app/" target="_blank" rel="noopener" aria-label="Voir le site Le monde entier">Voir le site</a>
               <a href="https://github.com/joelmpy/Projet-Country" target="_blank" rel="noopener" aria-label="Voir le code de Le monde entier">Voir le code</a>
@@ -56,7 +57,7 @@
             </a>
             <h3>Movice</h3>
             <p>Les films et séries du moment : recherche, notes, distribution et bandes-annonces, avec les données de TMDB.</p>
-            <p class="techno">React, API TMDB</p>
+            <ul class="techno"><li><img src="logos/react.svg" alt="" width="24" height="24" loading="lazy">React</li><li>API TMDB</li></ul>
             <p class="liens">
               <a href="https://app-movice-react.vercel.app/" target="_blank" rel="noopener" aria-label="Voir le site Movice">Voir le site</a>
               <a href="https://github.com/joelmpy/App-Movice-React" target="_blank" rel="noopener" aria-label="Voir le code de Movice">Voir le code</a>
@@ -68,7 +69,7 @@
             </a>
             <h3>Calculateur de calories</h3>
             <p>Cinq réponses suffisent pour estimer son besoin quotidien en calories.</p>
-            <p class="techno">React</p>
+            <ul class="techno"><li><img src="logos/react.svg" alt="" width="24" height="24" loading="lazy">React</li></ul>
             <p class="liens">
               <a href="https://projet-calculateur-calorie.vercel.app/" target="_blank" rel="noopener" aria-label="Voir le site Calculateur de calories">Voir le site</a>
               <a href="https://github.com/joelmpy/Projet-Calculateur-calorie" target="_blank" rel="noopener" aria-label="Voir le code de Calculateur de calories">Voir le code</a>
@@ -80,7 +81,7 @@
             </a>
             <h3>Cui'zine</h3>
             <p>Un magazine de cuisine avec ses revues, son équipe et la recette complète de la paella.</p>
-            <p class="techno">HTML, CSS</p>
+            <ul class="techno"><li><img src="logos/html5.svg" alt="" width="24" height="24" loading="lazy">HTML</li><li><img src="logos/css3.svg" alt="" width="24" height="24" loading="lazy">CSS</li></ul>
             <p class="liens">
               <a href="https://joelmpy.github.io/Site-Cuisine/" target="_blank" rel="noopener" aria-label="Voir le site Cui'zine">Voir le site</a>
               <a href="https://github.com/joelmpy/Site-Cuisine" target="_blank" rel="noopener" aria-label="Voir le code de Cui'zine">Voir le code</a>
@@ -92,7 +93,7 @@
             </a>
             <h3>Deezer</h3>
             <p>La page d'accueil de Deezer, reproduite pour m'exercer à l'intégration.</p>
-            <p class="techno">HTML, CSS, JavaScript</p>
+            <ul class="techno"><li><img src="logos/html5.svg" alt="" width="24" height="24" loading="lazy">HTML</li><li><img src="logos/css3.svg" alt="" width="24" height="24" loading="lazy">CSS</li><li><img src="logos/javascript.svg" alt="" width="24" height="24" loading="lazy">JavaScript</li></ul>
             <p class="liens">
               <a href="https://deezer-puce.vercel.app/" target="_blank" rel="noopener" aria-label="Voir le site Deezer">Voir le site</a>
               <a href="https://github.com/joelmpy/Deezer" target="_blank" rel="noopener" aria-label="Voir le code de Deezer">Voir le code</a>
@@ -104,7 +105,7 @@
             </a>
             <h3>DC Comics</h3>
             <p>Les héros de DC, avec leur base de données et une API écrite pour l'occasion.</p>
-            <p class="techno">React, Node.js, Express, MongoDB</p>
+            <ul class="techno"><li><img src="logos/react.svg" alt="" width="24" height="24" loading="lazy">React</li><li><img src="logos/nodejs.svg" alt="" width="24" height="24" loading="lazy">Node.js</li><li><img class="noir" src="logos/express.svg" alt="" width="24" height="24" loading="lazy">Express</li><li><img src="logos/mongodb.svg" alt="" width="24" height="24" loading="lazy">MongoDB</li></ul>
             <p class="liens">
               <a href="https://dc-comics-front.vercel.app/" target="_blank" rel="noopener" aria-label="Voir le site DC Comics">Voir le site</a>
               <a href="https://github.com/joelmpy/DC-Comics-Back" target="_blank" rel="noopener" aria-label="Voir le code de DC Comics">Voir le code</a>
@@ -113,25 +114,30 @@
         </ul>
       </section>
 
+      <section id="technos" class="cadre technos">
+        <h2>Mes technos préférées</h2>
+        <ul class="tuiles">
+          <li><img src="logos/html5.svg" alt="" width="96" height="96" loading="lazy"><span>HTML</span></li>
+          <li><img src="logos/css3.svg" alt="" width="96" height="96" loading="lazy"><span>CSS</span></li>
+          <li><img src="logos/javascript.svg" alt="" width="96" height="96" loading="lazy"><span>JavaScript</span></li>
+          <li><img src="logos/react.svg" alt="" width="96" height="96" loading="lazy"><span>React</span></li>
+          <li><img src="logos/bootstrap.svg" alt="" width="96" height="96" loading="lazy"><span>Bootstrap</span></li>
+          <li><img src="logos/nodejs.svg" alt="" width="96" height="96" loading="lazy"><span>Node.js</span></li>
+          <li><img class="noir" src="logos/express.svg" alt="" width="96" height="96" loading="lazy"><span>Express</span></li>
+          <li><img src="logos/mongodb.svg" alt="" width="96" height="96" loading="lazy"><span>MongoDB</span></li>
+          <li><img src="logos/git.svg" alt="" width="96" height="96" loading="lazy"><span>Git</span></li>
+          <li><img class="noir" src="logos/github.svg" alt="" width="96" height="96" loading="lazy"><span>GitHub</span></li>
+        </ul>
+      </section>
+
       <section id="parcours" class="parcours">
-        <div class="cadre parcours-corps">
-          <div>
+        <div class="cadre">
             <h2>Du métal au code</h2>
             <ol>
               <li><b>Métallerie</b><span>Un bac professionnel, puis cinq ans de métier : lire un plan, mesurer, assembler.</span></li>
               <li><b>Reconversion, 2022</b><span>Six mois de formation intensive chez Konexio et le diplôme de développeur web et web mobile.</span></li>
               <li><b>Aujourd'hui</b><span>Je suis en poste.</span></li>
             </ol>
-          </div>
-          <div>
-            <h2>Mes outils</h2>
-            <dl>
-              <div><dt>Interface</dt><dd>HTML, CSS, JavaScript, React, Bootstrap</dd></div>
-              <div><dt>Serveur</dt><dd>Node.js, Express</dd></div>
-              <div><dt>Données</dt><dd>MongoDB</dd></div>
-              <div><dt>Travail en équipe</dt><dd>Git, GitHub</dd></div>
-            </dl>
-          </div>
         </div>
       </section>
     </main>

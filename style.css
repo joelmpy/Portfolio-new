@@ -183,6 +183,37 @@ h1 {
   line-height: 1.2;
 }
 
+/* Le texte complet garde la place, la frappe s'affiche par-dessus */
+.metier {
+  position: relative;
+}
+
+.metier .complet {
+  opacity: 0;
+}
+
+.metier .frappe {
+  position: absolute;
+  inset: 0;
+}
+
+.metier .frappe::after {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  margin-left: 4px;
+  background: currentColor;
+  vertical-align: -0.12em;
+  animation: curseur 0.8s steps(2, jump-none) 9 forwards;
+}
+
+@keyframes curseur {
+  to {
+    opacity: 0;
+  }
+}
+
 .accroche {
   max-width: 30em;
   margin-top: 10px;
@@ -201,14 +232,25 @@ h1 {
   margin-top: 40px;
 }
 
-.projet img {
-  width: 100%;
-  transition: outline-color 0.15s;
-  outline: 6px solid transparent;
+/* Chaque ligne de la grille est partagée : titres, textes et boutons s'alignent */
+.projet {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  gap: 0;
 }
 
-.projet > a:hover img {
-  outline-color: var(--minium);
+.projet > a {
+  overflow: hidden;
+}
+
+.projet > a img {
+  width: 100%;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.projet:hover > a img {
+  transform: scale(1.06);
 }
 
 .projet h3 {
@@ -220,25 +262,107 @@ h1 {
   max-width: 34em;
 }
 
-.projet .techno {
-  margin-top: 6px;
+.techno {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 14px 0 18px;
   color: var(--doux);
 }
 
-.liens {
+.techno li {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 24px;
+  align-items: center;
+  gap: 8px;
+}
+
+.sombre .noir {
+  filter: invert(1);
+}
+
+.liens {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
   font-weight: 700;
 }
 
+/* Le bouton se remplit par le bas au survol */
 .liens a {
-  padding: 10px 0;
+  padding: 12px;
+  border: 2px solid currentColor;
+  background: linear-gradient(var(--minium) 0 0) bottom / 100% 0 no-repeat;
+  text-align: center;
+  text-decoration: none;
+  transition: background-size 0.3s, color 0.3s, border-color 0.3s;
 }
 
 .liens a:hover,
+.liens a:focus-visible {
+  border-color: var(--minium);
+  background-size: 100% 100%;
+  color: var(--sur-minium);
+}
+
 .contact a:hover {
   text-decoration-thickness: 3px;
+}
+
+/* Technos */
+.technos {
+  padding-bottom: 104px;
+}
+
+.tuiles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.tuiles li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10%;
+  aspect-ratio: 1;
+  background: var(--plaque);
+  box-shadow: inset 0 0 0 0 var(--minium);
+  font-size: 1.2rem;
+  font-weight: 700;
+  transition: box-shadow 0.25s;
+}
+
+.tuiles img {
+  width: 42%;
+  height: auto;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tuiles li:hover {
+  box-shadow: inset 0 0 0 5px var(--minium);
+}
+
+.tuiles li:hover img {
+  transform: scale(1.2);
+}
+
+/* Les tuiles se posent une à une quand on arrive dessus */
+.tuiles.attente li {
+  opacity: 0;
+}
+
+.tuiles.pose li {
+  animation: poser 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+  animation-delay: calc(var(--rang) * 70ms);
+}
+
+@keyframes poser {
+  from {
+    opacity: 0;
+    transform: translateY(-48px) rotate(-7deg);
+  }
 }
 
 /* Parcours */
@@ -247,30 +371,16 @@ h1 {
   background: var(--plaque);
 }
 
-.parcours-corps {
+.parcours ol {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 64px 40px;
-}
-
-.parcours ol,
-.parcours dl {
-  display: grid;
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 40px;
   margin-top: 32px;
 }
 
-.parcours b,
-.parcours dt {
+.parcours b {
   display: block;
   font-size: 1.3rem;
-  font-weight: 700;
-}
-
-.parcours span,
-.parcours dd {
-  display: block;
-  max-width: 30em;
 }
 
 /* Contact */
@@ -325,8 +435,8 @@ h1 {
   }
 
   nav {
-    gap: 4px clamp(10px, 4vw, 18px);
-    font-size: 1rem;
+    gap: 4px 10px;
+    font-size: 0.9rem;
   }
 
   nav button {
@@ -339,10 +449,24 @@ h1 {
     padding-block: 64px;
   }
 
+  .technos {
+    padding-top: 0;
+  }
+
   .grille,
-  .parcours-corps {
+  .parcours ol {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grille {
     gap: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  .tuiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 }
 
@@ -351,7 +475,10 @@ h1 {
     scroll-behavior: auto;
   }
 
-  .projet img {
-    transition: none;
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
